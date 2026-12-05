@@ -48,6 +48,7 @@ padding:12px;
 background:#19334d;
 border-radius:12px;
 line-height:1.5;
+white-space:pre-wrap;
 }
 .input-area{
 display:flex;
@@ -101,21 +102,62 @@ margin-top:25px;
 </div>
 <footer>© 2026 NEXORA AI</footer>
 </main>
+
 <script>
-function sendMessage(){
-const input=document.getElementById("message");
-const messages=document.getElementById("messages");
-const value=input.value.trim();
-if(!value)return;
-const user=document.createElement("p");
-user.textContent="👤 "+value;
-messages.appendChild(user);
-const answer=document.createElement("p");
-answer.textContent="🤖 Mesajını aldım! Gerçek yapay zekâ bağlantımı bir sonraki aşamada ekleyeceğiz.";
-messages.appendChild(answer);
-input.value="";
+let nexoraKnowledge = "";
+
+async function loadKnowledge(){
+  const messages = document.getElementById("messages");
+
+  try {
+    const response = await fetch("./documentation/README.md");
+
+    if (!response.ok) {
+      throw new Error("README dosyası bulunamadı.");
+    }
+
+    nexoraKnowledge = await response.text();
+
+    console.log("NEXORA bilgileri yüklendi.");
+  } catch (error) {
+    nexoraKnowledge = "";
+    console.error(error);
+    const warning = document.createElement("p");
+    warning.textContent =
+      "⚠️ Bilgi dosyam şu anda yüklenemedi.";
+    messages.appendChild(warning);
+  }
 }
+
+async function sendMessage(){
+  const input = document.getElementById("message");
+  const messages = document.getElementById("messages");
+  const value = input.value.trim();
+
+  if(!value) return;
+
+  const user = document.createElement("p");
+  user.textContent = "👤 " + value;
+  messages.appendChild(user);
+
+  const answer = document.createElement("p");
+
+  if(!nexoraKnowledge){
+    answer.textContent =
+      "🤖 Bilgi dosyam henüz yüklenmedi. Biraz sonra tekrar dene.";
+  } else {
+    answer.textContent =
+      "🤖 README.md dosyamı okudum! İçindeki bilgiler şunlar:\n\n" +
+      nexoraKnowledge;
+  }
+
+  messages.appendChild(answer);
+  input.value = "";
+}
+
+loadKnowledge();
 </script>
 </body>
 </html>
+
 
