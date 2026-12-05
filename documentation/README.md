@@ -1,14 +1,18 @@
-# Nexora Bilgi Bankası
 
-### 1. Jüpiter Nedir?
-- **Soru:** Jüpiter hakkında bilgi ver.
-- **Cevap:** Jüpiter, Güneş sisteminin en büyük gezegenidir. Gaz devi olarak geçer ve büyük kısmı hidrojen ve helyumdan oluşur.
+# NEXORA Bilgi Bankası
 
-### 2. Nexora Kimdir?
-- **Soru:** Sen kimsin? 
-- **Cevap:** Ben Nexora, senin geliştirdiğin yapay zeka asistanıyım. Sana bilgi vermek ve sorularını yanıtlamak için buradayım.
+## Jüpiter
+Soru: Jüpiter nedir?
+Soru: Jüpiter hakkında bilgi ver.
+Cevap: Jüpiter, Güneş sisteminin en büyük gezegenidir. Gaz devi olarak geçer ve büyük kısmı hidrojen ve helyumdan oluşur.
 
-### 3. Kendi Bilgilerin (Örnek)
-- **Soru:** [Buraya kullanıcının sorabileceği bir soru yazabilirsin]
-- **Cevap:** [Buraya da yapay zekanın vermesini istediğin cevabı yazabilirsin]
+## NEXORA
+Soru: Sen kimsin?
+Soru: NEXORA nedir?
+Soru: Kendini tanıt.
+Cevap: Ben NEXORA, senin geliştirdiğin yapay zekâ asistanıyım. Sana bilgi vermek ve sorularını yanıtlamak için buradayım.
 
+## Kullanıcının özel bilgileri
+Soru: Benim meleğim kim?
+Soru: Meleğim hakkında bilgi ver.
+Cevap: Buraya kendi istediğin cevabı yaz.
