@@ -5,7 +5,7 @@
 - **Cevap:** Jüpiter, Güneş sisteminin en büyük gezegenidir. Gaz devi olarak geçer ve büyük kısmı hidrojen ve helyumdan oluşur.
 
 ### 2. Nexora Kimdir?
-- **Soru:** Sen kimsin? / Nexora nedir?
+- **Soru:** Sen kimsin? 
 - **Cevap:** Ben Nexora, senin geliştirdiğin yapay zeka asistanıyım. Sana bilgi vermek ve sorularını yanıtlamak için buradayım.
 
 ### 3. Kendi Bilgilerin (Örnek)
