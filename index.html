@@ -1,116 +1,237 @@
 
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="NEXORA AI - Yeni nesil yapay zekâ asistanı">
 <title>NEXORA AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#07111f;
-color:white;
+* {
+  box-sizing: border-box;
 }
-header{
-padding:22px;
-text-align:center;
-border-bottom:1px solid #183b5c;
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
-.logo{
-font-size:32px;
-font-weight:bold;
-color:#25baff;
-letter-spacing:4px;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: Arial, sans-serif;
+  background: #07111f;
+  color: white;
 }
-header p{color:#8caec9}
-main{
-max-width:650px;
-margin:35px auto;
-padding:18px;
+
+header {
+  padding: 20px 15px;
+  text-align: center;
+  border-bottom: 1px solid #183b5c;
 }
-.welcome{
-text-align:center;
-margin:55px 0 35px;
+
+.logo {
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: bold;
+  color: #25baff;
+  letter-spacing: 4px;
 }
-.welcome h1{font-size:30px}
-.welcome span{color:#25baff}
-.chat{
-background:#101f32;
-border:1px solid #214767;
-border-radius:18px;
-padding:18px;
-min-height:220px;
+
+header p {
+  color: #8caec9;
+  margin-bottom: 0;
 }
-#messages p{
-padding:12px;
-background:#19334d;
-border-radius:12px;
-line-height:1.5;
-white-space:pre-wrap;
+
+main {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 16px;
 }
-.input-area{
-display:flex;
-gap:8px;
-margin-top:15px;
+
+.welcome {
+  text-align: center;
+  margin: clamp(25px, 8vh, 65px) 0 30px;
 }
-input{
-flex:1;
-min-width:0;
-padding:15px;
-border-radius:12px;
-border:1px solid #28618b;
-background:#0b1929;
-color:white;
-font-size:16px;
+
+.welcome h1 {
+  font-size: clamp(24px, 6vw, 34px);
 }
-button{
-border:0;
-border-radius:12px;
-background:#159fe8;
-color:white;
-padding:14px 18px;
-font-weight:bold;
+
+.welcome span {
+  color: #25baff;
 }
-footer{
-text-align:center;
-color:#66839e;
-font-size:12px;
-margin-top:25px;
+
+.chat {
+  background: #101f32;
+  border: 1px solid #214767;
+  border-radius: 18px;
+  padding: clamp(12px, 3vw, 20px);
+  min-height: 250px;
+}
+
+#messages {
+  overflow-wrap: anywhere;
+}
+
+#messages p {
+  padding: 13px;
+  background: #19334d;
+  border-radius: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.input-area {
+  display: flex;
+  gap: 9px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #28618b;
+  background: #0b1929;
+  color: white;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: 2px solid #25baff;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: #159fe8;
+  color: white;
+  padding: 14px 17px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active {
+  background: #087fc0;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status {
+  color: #8caec9;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #66839e;
+  font-size: 12px;
+  margin: 25px 0;
+}
+
+@media (max-width: 420px) {
+  main {
+    padding: 12px;
+  }
+
+  .input-area {
+    gap: 6px;
+  }
+
+  input {
+    padding: 12px;
+  }
+
+  button {
+    padding: 12px;
+  }
+
+  .chat {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition: background 0.2s;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">NEXORA</div>
-<p>Yapay zekân, yeni nesil asistanın.</p>
+  <div class="logo">NEXORA</div>
+  <p>Yapay zekân, yeni nesil asistanın.</p>
 </header>
+
 <main>
-<div class="welcome">
-<h1>Merhaba! Ben <span>NEXORA</span></h1>
-<p>Bugün sana nasıl yardımcı olabilirim?</p>
-</div>
-<div class="chat">
-<div id="messages">
-<p>🤖 Merhaba! Ben NEXORA. Bana bir mesaj yazabilirsin.</p>
-</div>
-<div class="input-area">
-<input id="message" placeholder="NEXORA'ya bir şey sor...">
-<button onclick="sendMessage()">Gönder</button>
-</div>
-</div>
-<footer>© 2026 NEXORA AI</footer>
+
+  <div class="welcome">
+    <h1>Merhaba! Ben <span>NEXORA</span></h1>
+    <p>Bugün sana nasıl yardımcı olabilirim?</p>
+  </div>
+
+  <div class="chat">
+    <div id="messages" aria-live="polite">
+      <p>🤖 Merhaba! Ben NEXORA. Bana bir mesaj yazabilirsin.</p>
+    </div>
+
+    <div class="input-area">
+      <input
+        id="message"
+        type="text"
+        placeholder="NEXORA'ya bir şey sor..."
+        autocomplete="off"
+        aria-label="Mesajını yaz"
+      >
+      <button id="sendButton" type="button" onclick="sendMessage()">
+        Gönder
+      </button>
+    </div>
+
+    <div class="status" id="status">
+      Bilgiler yükleniyor...
+    </div>
+  </div>
+
+  <footer>© 2026 NEXORA AI</footer>
+
 </main>
 
 <script>
 let nexoraKnowledge = "";
 
-async function loadKnowledge(){
-  const messages = document.getElementById("messages");
+const input = document.getElementById("message");
+const messages = document.getElementById("messages");
+const statusText = document.getElementById("status");
+const sendButton = document.getElementById("sendButton");
+
+async function loadKnowledge() {
+  statusText.textContent = "Bilgiler yükleniyor...";
 
   try {
-    const response = await fetch("./documentation/README.md");
+    const response = await fetch(
+      "./documentation/README.md",
+      { cache: "no-store" }
+    );
 
     if (!response.ok) {
       throw new Error("README dosyası bulunamadı.");
@@ -118,46 +239,52 @@ async function loadKnowledge(){
 
     nexoraKnowledge = await response.text();
 
-    console.log("NEXORA bilgileri yüklendi.");
+    statusText.textContent = "Bilgi dosyası başarıyla yüklendi.";
   } catch (error) {
     nexoraKnowledge = "";
+    statusText.textContent =
+      "Bilgi dosyası yüklenemedi. README yolunu kontrol et.";
     console.error(error);
-    const warning = document.createElement("p");
-    warning.textContent =
-      "⚠️ Bilgi dosyam şu anda yüklenemedi.";
-    messages.appendChild(warning);
   }
 }
 
-async function sendMessage(){
-  const input = document.getElementById("message");
-  const messages = document.getElementById("messages");
+function addMessage(text) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+  messages.appendChild(paragraph);
+}
+
+function sendMessage() {
   const value = input.value.trim();
 
-  if(!value) return;
+  if (!value) return;
 
-  const user = document.createElement("p");
-  user.textContent = "👤 " + value;
-  messages.appendChild(user);
+  addMessage("👤 " + value);
 
-  const answer = document.createElement("p");
-
-  if(!nexoraKnowledge){
-    answer.textContent =
-      "🤖 Bilgi dosyam henüz yüklenmedi. Biraz sonra tekrar dene.";
+  if (!nexoraKnowledge) {
+    addMessage(
+      "🤖 Bilgi dosyam henüz yüklenmedi. Sayfayı yenileyip tekrar dene."
+    );
   } else {
-    answer.textContent =
-      "🤖 README.md dosyamı okudum! İçindeki bilgiler şunlar:\n\n" +
-      nexoraKnowledge;
+    addMessage(
+      "🤖 README.md dosyamdaki bilgiler:\n\n" +
+      nexoraKnowledge
+    );
   }
 
-  messages.appendChild(answer);
   input.value = "";
+  input.focus();
 }
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
+});
 
 loadKnowledge();
 </script>
+
 </body>
 </html>
-
-
