@@ -1,2 +1,6 @@
-version : 1.1
+version: 1.1
 content
+site:
+title NEXORA
+content:
+ - directory: ./
