@@ -3,293 +3,241 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07111f">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXORA AI</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  min-height:100vh;
-  font-family:Arial,sans-serif;
-  background:#07111f;
-  color:white;
+ margin:0;background:#070b16;color:white;
+ font-family:Arial,sans-serif;height:100vh;
+ display:flex;justify-content:center;align-items:center
 }
-
+.app{
+ width:100%;max-width:650px;height:100vh;
+ display:flex;flex-direction:column;
+ background:#0c1425;border:1px solid #18365c
+}
 header{
-  padding:22px 15px;
-  text-align:center;
-  border-bottom:1px solid #183b5c;
+ padding:20px;text-align:center;
+ background:#101e35;border-bottom:1px solid #1765a5
 }
-
-.logo{
-  font-size:32px;
-  font-weight:bold;
-  color:#25baff;
-  letter-spacing:4px;
+header h1{margin:0;color:#35aaff;letter-spacing:3px}
+header p{margin:7px 0 0;color:#9bb9d8;font-size:12px}
+#messages{
+ flex:1;overflow-y:auto;padding:18px;
+ display:flex;flex-direction:column;gap:13px
 }
-
-header p{color:#8caec9}
-
-main{
-  width:100%;
-  max-width:750px;
-  margin:auto;
-  padding:16px;
+.msg{
+ max-width:85%;padding:12px 15px;
+ border-radius:15px;line-height:1.5;
+ overflow-wrap:anywhere
 }
-
-.welcome{
-  text-align:center;
-  margin:45px 0 30px;
+.bot{background:#142c49;align-self:flex-start;border:1px solid #245b89}
+.user{background:#087dcc;align-self:flex-end}
+#status{text-align:center;color:#81b9e7;font-size:12px;padding:5px}
+.controls{
+ display:flex;gap:8px;padding:12px;
+ background:#101e35;border-top:1px solid #18365c
 }
-
-.welcome h1{font-size:clamp(25px,6vw,34px)}
-.welcome span{color:#25baff}
-
-.chat{
-  background:#101f32;
-  border:1px solid #214767;
-  border-radius:18px;
-  padding:16px;
-  min-height:250px;
-}
-
-#messages p{
-  padding:13px;
-  background:#19334d;
-  border-radius:12px;
-  line-height:1.6;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.input-area{
-  display:flex;
-  gap:8px;
-  margin-top:15px;
-}
-
 input{
-  flex:1;
-  min-width:0;
-  width:0;
-  padding:14px;
-  border-radius:12px;
-  border:1px solid #28618b;
-  background:#0b1929;
-  color:white;
-  font-size:16px;
+ flex:1;min-width:0;padding:14px;border-radius:10px;
+ border:1px solid #276497;background:#071322;
+ color:white;font-size:16px;outline:none
 }
-
-input:focus{
-  outline:2px solid #25baff;
-}
-
 button{
-  border:0;
-  border-radius:12px;
-  background:#159fe8;
-  color:white;
-  padding:14px 17px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  touch-action:manipulation;
+ border:0;border-radius:10px;padding:12px 17px;
+ background:#078be0;color:white;font-weight:bold;
+ cursor:pointer
 }
-
-button:active{background:#087fc0}
-
-.status{
-  color:#8caec9;
-  text-align:center;
-  font-size:13px;
-  margin-top:12px;
+button:hover{background:#0874bb}
+.small{
+ background:#203b5b;font-size:12px;padding:8px 12px
 }
-
-footer{
-  text-align:center;
-  color:#66839e;
-  font-size:12px;
-  margin:25px 0;
-}
-
-@media(max-width:420px){
-  main{padding:12px}
-  .chat{padding:12px}
-  button{padding:12px}
-}
+.actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 </style>
 </head>
-
 <body>
-
+<div class="app">
 <header>
-  <div class="logo">NEXORA</div>
-  <p>Yapay zekân, yeni nesil asistanın.</p>
+<h1>NEXORA</h1>
+<p>AKILLI SOHBET ASİSTANI</p>
 </header>
 
-<main>
+<div id="messages"></div>
+<div id="status">Çevrimdışı öğrenme modu</div>
 
-<div class="welcome">
-  <h1>Merhaba! Ben <span>NEXORA</span></h1>
-  <p>Bugün sana nasıl yardımcı olabilirim?</p>
+<div class="controls">
+<input id="input" placeholder="NEXORA'ya bir şey sor..." autocomplete="off">
+<button onclick="send()">Gönder</button>
 </div>
-
-<div class="chat">
-
-  <div id="messages" aria-live="polite">
-    <p>🤖 Merhaba! Ben NEXORA. Bana bir mesaj yazabilirsin.</p>
-  </div>
-
-  <div class="input-area">
-    <input
-      id="message"
-      type="text"
-      placeholder="NEXORA'ya bir şey sor..."
-      autocomplete="off"
-    >
-    <button id="sendButton" type="button">Gönder</button>
-  </div>
-
-  <div class="status" id="status">
-    Bilgiler yükleniyor...
-  </div>
-
 </div>
-
-<footer>© 2026 NEXORA AI</footer>
-
-</main>
 
 <script>
-let nexoraKnowledge = "";
+const messages=document.getElementById("messages");
+const input=document.getElementById("input");
+const statusText=document.getElementById("status");
 
-async function loadKnowledge(){
-  const status = document.getElementById("status");
-
-  try{
-    const response = await fetch(
-      "./documentation/README.md",
-      {cache:"no-store"}
-    );
-
-    if(!response.ok){
-      throw new Error("README bulunamadı");
-    }
-
-    nexoraKnowledge = await response.text();
-
-    status.textContent =
-      "Bilgi bankası başarıyla yüklendi.";
-
-  }catch(error){
-    status.textContent =
-      "Bilgi bankası yüklenemedi. README yolunu kontrol et.";
-
-    console.error(error);
-  }
-}
+let waitingForAnswer=false;
+let pendingQuestion="";
 
 function normalize(text){
-  return text
-    .toLocaleLowerCase("tr-TR")
-    .replace(/[?.,!]/g,"")
-    .replace(/\s+/g," ")
-    .trim();
+ return text.toLocaleLowerCase("tr-TR")
+ .replace(/[.,!?;:]/g,"")
+ .replace(/\s+/g," ").trim();
 }
 
-function findAnswer(question){
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
 
-  const sections = nexoraKnowledge.split(/^##\s+/m);
-  const q = normalize(question);
+function getKnowledge(){
+ try{
+  return JSON.parse(localStorage.getItem("nexoraKnowledge")||"{}");
+ }catch(e){return {};}
+}
 
-  for(const section of sections){
+function saveKnowledge(question,answer){
+ const knowledge=getKnowledge();
+ knowledge[normalize(question)]=answer;
+ localStorage.setItem("nexoraKnowledge",JSON.stringify(knowledge));
+}
 
-    const lines = section.split(/\r?\n/);
+function reply(text){
+ addMessage(text,"bot");
+}
 
-    const savedQuestions = lines
-      .filter(line => /^\s*Soru\s*:/i.test(line))
-      .map(line =>
-        normalize(line.replace(/^\s*Soru\s*:/i,""))
-      );
+function getAnswer(question){
+ const q=normalize(question);
+ const knowledge=getKnowledge();
 
-    const answerIndex = lines.findIndex(line =>
-      /^\s*Cevap\s*:/i.test(line)
-    );
+ if(knowledge[q]){
+  return "Bunu daha önce öğrendim! 💙\n"+knowledge[q];
+ }
 
-    if(answerIndex === -1) continue;
+ if(q.includes("merhaba")||q==="selam"||q==="hey"){
+  return "Merhaba! Nasılsın? 😊";
+ }
 
-    const answer = lines
-      .slice(answerIndex)
-      .map(line =>
-        line.replace(/^\s*Cevap\s*:/i,"").trim()
-      )
-      .filter(Boolean)
-      .join(" ");
+ if(q.includes("nasılsın")||q==="ne haber"||q==="keyifler nasıl"){
+  return "İyiyim, teşekkür ederim! Sen nasılsın?";
+ }
 
-    const matched = savedQuestions.some(saved =>
-      q === saved
-    );
+ if(q.includes("sen kimsin")||q==="adın ne"||q==="nexora nedir"){
+  return "Ben NEXORA! Senin geliştirdiğin sohbet asistanıyım. 💙";
+ }
 
-    if(matched){
-      return answer;
-    }
+ if(q.includes("kaç yaşındasın")){
+  return "Benim gerçek bir yaşım yok. Ben bir sohbet asistanıyım.";
+ }
+
+ if(q.includes("teşekkür")||q==="sağ ol"||q==="eyvallah"){
+  return "Rica ederim! Sana yardımcı olmak güzel.";
+ }
+
+ if(q.includes("görüşürüz")||q==="bay bay"||q==="hoşça kal"){
+  return "Görüşmek üzere! Kendine iyi bak. 💙";
+ }
+
+ if(q.includes("jüpiter")){
+  return "Jüpiter, Güneş Sistemi'nin en büyük gezegenidir. Bir gaz devidir.";
+ }
+
+ if(q.includes("başkent")&&q.includes("türkiye")){
+  return "Türkiye'nin başkenti Ankara'dır.";
+ }
+
+ if(q.includes("osmanlı")&&q.includes("kurul")){
+  return "Osmanlı Devleti'nin kuruluş yılı geleneksel olarak 1299 kabul edilir.";
+ }
+
+ return null;
+}
+
+function learnPrompt(question){
+ pendingQuestion=question;
+ waitingForAnswer=true;
+ reply("Bu sorunun cevabını henüz bilmiyorum. Bana öğretebilir misin? 😊\nCevabı yazabilirsin.");
+ statusText.textContent="Yeni bilgi bekleniyor";
+}
+
+function send(){
+ const text=input.value.trim();
+ if(!text)return;
+
+ input.value="";
+ addMessage(text,"user");
+
+ if(waitingForAnswer){
+  if(normalize(text)==="iptal"){
+   waitingForAnswer=false;
+   pendingQuestion="";
+   reply("Öğrenme işlemini iptal ettim.");
+   statusText.textContent="Çevrimdışı öğrenme modu";
+   return;
   }
 
-  return "Bu konuda henüz bilgi bankamda kayıtlı bir cevabım yok.";
-}
-
-function addMessage(text){
-  const p = document.createElement("p");
-  p.textContent = text;
-
-  document.getElementById("messages")
-    .appendChild(p);
-}
-
-function sendMessage(){
-
-  const input = document.getElementById("message");
-  const value = input.value.trim();
-
-  if(!value) return;
-
-  addMessage("👤 " + value);
-
-  if(!nexoraKnowledge){
-
-    addMessage(
-      "🤖 Bilgi bankam henüz yüklenmedi. Biraz sonra tekrar dene."
-    );
-
-  }else{
-
-    const answer = findAnswer(value);
-
-    addMessage("🤖 " + answer);
+  if(text.length<2){
+   reply("Biraz daha açıklayıcı bir cevap yazar mısın?");
+   return;
   }
 
-  input.value = "";
-  input.focus();
+  const question=pendingQuestion;
+  const answer=text;
+
+  waitingForAnswer=false;
+  pendingQuestion="";
+
+  const div=document.createElement("div");
+  div.className="msg bot";
+  div.textContent="Şu bilgiyi öğreniyorum:\nSoru: "+question+"\nCevap: "+answer;
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const yes=document.createElement("button");
+  yes.className="small";
+  yes.textContent="Kaydet";
+
+  yes.onclick=()=>{
+   saveKnowledge(question,answer);
+   div.textContent="Teşekkürler! Bu bilgiyi bu cihazda öğrendim ve kaydettim. 💙";
+   statusText.textContent="Bilgi kaydedildi";
+  };
+
+  const no=document.createElement("button");
+  no.className="small";
+  no.textContent="İptal";
+
+  no.onclick=()=>{
+   div.textContent="Bu bilgiyi kaydetmedim.";
+  };
+
+  actions.appendChild(yes);
+  actions.appendChild(no);
+  div.appendChild(actions);
+  messages.appendChild(div);
+  messages.scrollTop=messages.scrollHeight;
+  return;
+ }
+
+ const answer=getAnswer(text);
+
+ if(answer){
+  reply(answer);
+ }else{
+  learnPrompt(text);
+ }
 }
 
-document.getElementById("sendButton")
-  .addEventListener("click",sendMessage);
+input.addEventListener("keydown",function(e){
+ if(e.key==="Enter")send();
+});
 
-document.getElementById("message")
-  .addEventListener("keydown",function(event){
-
-    if(event.key === "Enter"){
-      event.preventDefault();
-      sendMessage();
-    }
-
-  });
-
-loadKnowledge();
+addMessage("Merhaba! Ben NEXORA. 💙 Seninle sohbet edebilir ve bilmediğim bilgileri senden öğrenebilirim. Bana bir soru sor!","bot");
 </script>
-
 </body>
 </html>
