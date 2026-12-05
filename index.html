@@ -1,1 +1,121 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#07111f;
+color:white;
+}
+header{
+padding:22px;
+text-align:center;
+border-bottom:1px solid #183b5c;
+}
+.logo{
+font-size:32px;
+font-weight:bold;
+color:#25baff;
+letter-spacing:4px;
+}
+header p{color:#8caec9}
+main{
+max-width:650px;
+margin:35px auto;
+padding:18px;
+}
+.welcome{
+text-align:center;
+margin:55px 0 35px;
+}
+.welcome h1{font-size:30px}
+.welcome span{color:#25baff}
+.chat{
+background:#101f32;
+border:1px solid #214767;
+border-radius:18px;
+padding:18px;
+min-height:220px;
+}
+#messages p{
+padding:12px;
+background:#19334d;
+border-radius:12px;
+line-height:1.5;
+}
+.input-area{
+display:flex;
+gap:8px;
+margin-top:15px;
+}
+input{
+flex:1;
+min-width:0;
+padding:15px;
+border-radius:12px;
+border:1px solid #28618b;
+background:#0b1929;
+color:white;
+font-size:16px;
+}
+button{
+border:0;
+border-radius:12px;
+background:#159fe8;
+color:white;
+padding:14px 18px;
+font-weight:bold;
+}
+footer{
+text-align:center;
+color:#66839e;
+font-size:12px;
+margin-top:25px;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXORA</div>
+<p>Yapay zekân, yeni nesil asistanın.</p>
+</header>
+<main>
+<div class="welcome">
+<h1>Merhaba! Ben <span>NEXORA</span></h1>
+<p>Bugün sana nasıl yardımcı olabilirim?</p>
+</div>
+<div class="chat">
+<div id="messages">
+<p>🤖 Merhaba! Ben NEXORA. Bana bir mesaj yazabilirsin.</p>
+</div>
+<div class="input-area">
+<input id="message" placeholder="NEXORA'ya bir şey sor...">
+<button onclick="sendMessage()">Gönder</button>
+</div>
+</div>
+<footer>© 2026 NEXORA AI</footer>
+</main>
+<script>
+function sendMessage(){
+const input=document.getElementById("message");
+const messages=document.getElementById("messages");
+const value=input.value.trim();
+if(!value)return;
+const user=document.createElement("p");
+user.textContent="👤 "+value;
+messages.appendChild(user);
+const answer=document.createElement("p");
+answer.textContent="🤖 Mesajını aldım! Gerçek yapay zekâ bağlantımı bir sonraki aşamada ekleyeceğiz.";
+messages.appendChild(answer);
+input.value="";
+}
+</script>
+</body>
+</html>
+
