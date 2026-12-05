@@ -1,2 +1,5 @@
-#kulanıcı merhaba derse 'merhaba sana nasıl yardımcı olabilirim de'
+
+{
+  "jüpiter": "Jüpiter, Güneş sisteminin en büyük gezegenidir."
+}
 
