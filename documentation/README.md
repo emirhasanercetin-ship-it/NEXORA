@@ -1,66 +1,66 @@
 
 # NEXORA Bilgi Bankası
 
-NEXORA, kullanıcılarla sohbet edebilen ve yeni bilgiler öğrenebilen bir sohbet asistanıdır.
+## NEXORA
+Soru: Sen kimsin?
+Soru: NEXORA nedir?
+Soru: Kendini tanıt.
+Cevap: Ben NEXORA! Sana yardımcı olmak, sorularını cevaplamak ve yeni bilgiler öğrenmek için geliştirilen yapay zekâ asistanıyım.
 
 ## Selamlaşma
-
 Soru: Merhaba
 Soru: Selam
-Soru: Hey
-Cevap: Merhaba! Nasılsın? 💙
-
-## Nasılsın
-
 Soru: Nasılsın?
-Soru: Ne haber?
-Soru: Keyifler nasıl?
-Cevap: İyiyim, teşekkür ederim! Sen nasılsın?
+Cevap: Merhaba! Ben NEXORA. Seninle sohbet etmek güzel. Sana nasıl yardımcı olabilirim?
 
-## Kendini Tanıtma
+## Matematik
+Soru: 100 - 98 kaçtır?
+Soru: 100 eksi 98 kaç?
+Cevap: 100 - 98 = 2.
 
-Soru: Sen kimsin?
-Soru: Adın ne?
-Soru: NEXORA nedir?
-Cevap: Ben NEXORA! Senin geliştirdiğin sohbet asistanıyım.
+Soru: 10 + 5 kaçtır?
+Soru: 10 artı 5 kaç?
+Cevap: 10 + 5 = 15.
 
-## Yaş
+Soru: 20 - 8 kaçtır?
+Soru: 20 eksi 8 kaç?
+Cevap: 20 - 8 = 12.
 
-Soru: Kaç yaşındasın?
-Cevap: Ben bir yapay zekâ asistanıyım. Gerçek bir yaşım yok.
+Soru: 5 x 5 kaçtır?
+Soru: 5 çarpı 5 kaç?
+Cevap: 5 x 5 = 25.
 
-## Teşekkür
+Soru: 100 bölü 10 kaçtır?
+Soru: 100 / 10 kaç?
+Cevap: 100 / 10 = 10.
 
-Soru: Teşekkür ederim
-Soru: Sağ ol
-Soru: Eyvallah
-Cevap: Rica ederim! Sana yardımcı olabildiysem ne mutlu bana. 💙
+## Genel Kültür
+Soru: Dünyanın en büyük gezegeni hangisidir?
+Soru: En büyük gezegen nedir?
+Cevap: Güneş sisteminin en büyük gezegeni Jüpiter'dir.
 
-## Vedalaşma
+Soru: Türkiye'nin başkenti neresidir?
+Soru: Başkentimiz neresi?
+Cevap: Türkiye'nin başkenti Ankara'dır.
 
-Soru: Görüşürüz
-Soru: Bay bay
-Soru: Hoşça kal
-Cevap: Görüşmek üzere! Kendine iyi bak.
+Soru: Güneş hangi yönden doğar?
+Soru: Güneş nereden doğar?
+Cevap: Güneş doğudan doğar.
 
-## Jüpiter
+Soru: Bir yılda kaç ay vardır?
+Soru: Yılda kaç ay var?
+Cevap: Bir yılda 12 ay vardır.
 
+Soru: Bir haftada kaç gün vardır?
+Soru: Haftada kaç gün var?
+Cevap: Bir haftada 7 gün vardır.
+
+## Uzay
 Soru: Jüpiter nedir?
 Soru: Jüpiter hakkında bilgi ver.
-Cevap: Jüpiter, Güneş Sistemi'nin en büyük gezegenidir. Bir gaz devidir.
+Cevap: Jüpiter, Güneş sisteminin en büyük gezegenidir. Gaz devi olarak geçer ve büyük kısmı hidrojen ve helyumdan oluşur.
 
-## Ortak Öğrenme Sistemi
-
-NEXORA bilmediği sorular için kullanıcıdan cevap öğrenebilir.
-
-Kullanıcı bir cevap öğrettiğinde NEXORA bu cevabı kaydetmek için onay ister.
-
-NEXORA emin olmadığı bilgileri kesin gerçek olarak sunmaz.
-
-## Öğrenme Örnekleri
-
-Soru: Osmanlı Devleti ne zaman kuruldu?
-Cevap: Osmanlı Devleti 1299 yılında kuruldu.
-
-Soru: Türkiye'nin başkenti neresi?
-Cevap: Türkiye'nin başkenti Ankara'dır.
+## Kullanıcının özel bilgileri
+Soru: Benim meleğim kim?
+Soru: Meleğim hakkında bilgi ver.
+Cevap: Buraya kendi istediğin cevabı yaz.
